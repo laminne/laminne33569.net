@@ -78,7 +78,7 @@ export const projects: {
   {
     name: "poporonnet/kcmsx",
     url: "https://github.com/poporonnet/kcmsx",
-    period: "2024.12-",
+    period: "2023.12-",
     description:
       "ご当地こどもロボコン 大会運営支援システム",
   },
