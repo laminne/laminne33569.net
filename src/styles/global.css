@@ -1,0 +1,229 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --fg: #1c2024;
+  --muted: #60646c;
+  --border: #d9d9e0;
+  --card: #fcfcfd;
+  --gray-bg: #f0f0f3;
+  --link: #0d74ce;
+  --blue: #0090ff;
+  --orange: #f76b15;
+  --green: #30a46c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111113;
+    --fg: #edeef0;
+    --muted: #b0b4ba;
+    --border: #363a3f;
+    --card: #18191b;
+    --gray-bg: #212225;
+    --link: #70b8ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--link);
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+section {
+  padding: 3rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 先頭のヒーロー部分は下の余白をなくし、次のセクションの上余白だけで間隔を取る */
+section.hero {
+  padding-bottom: 0;
+}
+
+section.hero p {
+  margin: 0;
+}
+
+section.hero + section {
+  padding-top: 1.5rem;
+}
+
+h1,
+h2 {
+  margin: 0 0 1rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  margin-top: 2rem;
+}
+
+.avatar {
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.alias-wrap {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 全候補を同じセルに重ね、最長の名前に幅を合わせる */
+#alias {
+  display: inline-grid;
+  justify-items: center;
+  padding: 0 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--gray-bg);
+}
+
+.alias-item {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.alias-item.active {
+  visibility: visible;
+}
+
+#change-alias {
+  /* 枠の右外に置き、枠自体が中央に来るよう幅の計算から外す */
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  margin-left: 0.5rem;
+  transform: translateY(-50%);
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+#change-alias:hover {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+
+#change-alias:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.lead {
+  max-width: 50rem;
+  margin: 0 0 2.5rem;
+  text-align: center;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.75rem 2rem;
+  margin: 0;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+}
+
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 40rem;
+  list-style: none;
+  text-align: left;
+}
+
+.projects .project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.projects h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.projects p {
+  margin: 0;
+}
+
+.projects .period {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* サービス名と ID を2列にして、リンクの開始位置を揃える */
+.accounts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, max-content);
+  gap: 0.75rem 1rem;
+  padding: 0;
+  margin: 0 auto 1rem;
+  width: fit-content;
+  max-width: 100%;
+  list-style: none;
+  text-align: left;
+}
+
+.accounts li {
+  display: contents;
+}
+
+.accounts .service {
+  color: var(--muted);
+}
+
+.accounts .account-id {
+  overflow-wrap: anywhere;
+}
+
+section p.small {
+  text-align: center;
+}
+
+footer {
+  padding: 1rem 0 2rem;
+  text-align: center;
+}

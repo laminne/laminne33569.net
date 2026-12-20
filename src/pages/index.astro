@@ -1,0 +1,114 @@
+---
+import "../styles/global.css";
+import { aboutMe, aliases, initialAlias, projects, socialAccounts } from "../data/profile";
+
+const title = "laminne / Tatsuto YAMAMOTO";
+const description = "laminneの個人サイト";
+const ogImage = new URL("/ogp.png", Astro.site).href;
+const colorOf = ([light, dark]: [string, string]) => `light-dark(${light}, ${dark})`;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:url" content={Astro.site?.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="laminne / Tatsuto Yamamoto" />
+    <meta property="og:image" content={ogImage} />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <img class="avatar" src="https://github.com/laminne.png" alt="laminne" width="144" height="144" />
+        <h1>
+          Hi 👋 <wbr />I'm<br />
+          <span class="alias-wrap">
+            <span id="alias" aria-live="polite">
+              {aliases.map((a, i) => (
+                <span
+                  class:list={["alias-item", { active: i === initialAlias }]}
+                  style={`color: ${colorOf(a.color)}`}
+                  aria-hidden={i === initialAlias ? undefined : "true"}
+                >{a.name}</span>
+              ))}
+            </span>
+            <button id="change-alias" type="button" aria-label="名前を変える" title="名前を変える">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" />
+                <path d="M21 3v5h-5" />
+                <path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" />
+                <path d="M3 21v-5h5" />
+              </svg>
+            </button>
+          </span>
+        </h1>
+        <p>
+          Software programmer <wbr />
+          <span style="color: var(--blue)">@Kyoto / @Hiroshima</span>
+        </p>
+      </section>
+
+      <section>
+        <p class="lead">
+          Web系を中心にプログラミングをしています.<br />
+          基本的に<ruby>laminne<rp>(</rp><rt>らみん</rt><rp>)</rp></ruby>という名前で活動しています(nは2個です).
+        </p>
+        <dl>
+          {aboutMe.map((item) => (
+            <>
+              <dt>{item.label}</dt>
+              <dd>{item.url ? <a href={item.url}>{item.value}</a> : item.value}</dd>
+            </>
+          ))}
+        </dl>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <ul class="projects">
+          {projects.map((p) => (
+            <li>
+              <div class="project-head">
+                <h3><a href={p.url}>{p.name}</a></h3>
+                <span class="period">{p.period}</span>
+              </div>
+              <p>{p.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>外部リンク</h2>
+        <ul class="accounts">
+          {socialAccounts.map((s) => (
+            <li>
+              <span class="service">{s.service}</span>
+              <a class="account-id" href={s.url}>{s.accountName}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+    <footer>&copy; 2024 Tatsuto Yamamoto</footer>
+
+    <script>
+      const items = document.querySelectorAll<HTMLElement>(".alias-item");
+      const button = document.getElementById("change-alias")!;
+      let index = [...items].findIndex((el) => el.classList.contains("active"));
+      button.addEventListener("click", () => {
+        items[index].classList.remove("active");
+        items[index].setAttribute("aria-hidden", "true");
+        index = (index + 1) % items.length;
+        items[index].classList.add("active");
+        items[index].removeAttribute("aria-hidden");
+      });
+    </script>
+  </body>
+</html>
